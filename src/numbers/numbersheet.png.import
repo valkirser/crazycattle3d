@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://cedabdtsijvhn"
+path="res://.godot/imported/numbersheet.png-318bc5d6af611724a5221f7dceb7b8c8.fontdata"
+
+[deps]
+
+source_file="res://numbers/numbersheet.png"
+dest_files=["res://.godot/imported/numbersheet.png-318bc5d6af611724a5221f7dceb7b8c8.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("48-57")
+kerning_pairs=PackedStringArray()
+columns=10
+rows=1
+image_margin=Rect2i(0, 0, 0, 0)
+character_margin=Rect2i(0, 0, 0, 0)
+ascent=0
+descent=0
+fallbacks=[]
+compress=true
+scaling_mode=2

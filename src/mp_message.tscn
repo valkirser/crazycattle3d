@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bw844rb8kqwru"]
+
+[ext_resource type="Script" uid="uid://nuwm3l4dkpho" path="res://mp_message.gd" id="1_76rm3"]
+[ext_resource type="Theme" uid="uid://cmdk71mjic3hw" path="res://mp_theme.tres" id="2_kvnuf"]
+[ext_resource type="FontFile" uid="uid://dbj10iq6j0ahu" path="res://IMPACT.TTF" id="3_kvnuf"]
+
+[node name="MPMessage" type="CanvasLayer" unique_id=1578086032]
+layer = 80
+script = ExtResource("1_76rm3")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=623872492]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=302122186]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_kvnuf")
+
+[node name="Card" type="PanelContainer" parent="Center" unique_id=412004344]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Card" unique_id=1979353243]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card/Margin" unique_id=1410892162]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Card/Margin/VBox" unique_id=985519354]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_kvnuf")
+theme_override_font_sizes/font_size = 20
+text = "Message"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Center/Card/Margin/VBox" unique_id=379985580]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Ok" type="Button" parent="Center/Card/Margin/VBox" unique_id=1162398766]
+unique_name_in_owner = true
+layout_mode = 2
+text = "OK"

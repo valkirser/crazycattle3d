@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b1pujvg1c8e47"]
+
+[ext_resource type="Theme" uid="uid://cmdk71mjic3hw" path="res://mp_theme.tres" id="1"]
+[ext_resource type="Texture2D" uid="uid://orm4b3mtiygr" path="res://modeselect.png" id="1_r8y4m"]
+[ext_resource type="FontFile" uid="uid://cvvi6o8v4r7dh" path="res://ariblk.ttf" id="3_gtwpx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fbehb"]
+
+[node name="MPLoading" type="CanvasLayer" unique_id=1671965922]
+layer = 95
+
+[node name="ModeSelect" type="Sprite2D" parent="." unique_id=353986607]
+position = Vector2(320, 240)
+texture = ExtResource("1_r8y4m")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1692309419]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1")
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1931190387]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Text" type="Label" parent="Center/VBox" unique_id=1605538235]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_gtwpx")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_fbehb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_fbehb")
+text = "Loading..."
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Center/VBox" unique_id=1699172295]
+unique_name_in_owner = true
+layout_mode = 2
+show_percentage = false

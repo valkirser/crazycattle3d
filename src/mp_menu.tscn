@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://bhkpks2coxlfh"]
+
+[ext_resource type="Theme" uid="uid://cmdk71mjic3hw" path="res://mp_theme.tres" id="1_7hu6k"]
+[ext_resource type="Script" uid="uid://c4t1t08no47w8" path="res://mp_menu.gd" id="2_yuj5l"]
+[ext_resource type="Texture2D" uid="uid://dtm54a4i2ufne" path="res://mp_background.png" id="3_yuj5l"]
+
+[node name="MPMenu" type="Control" unique_id=601635275]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7hu6k")
+script = ExtResource("2_yuj5l")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=153971382]
+position = Vector2(320, 240)
+texture = ExtResource("3_yuj5l")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1583204878]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="Center" unique_id=1008875751]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Card" unique_id=505945417]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card/Margin" unique_id=2119020420]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Center/Card/Margin/VBox" unique_id=1207801985]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "MULTIPLAYER"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Center/Card/Margin/VBox" unique_id=525033803]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Your name"
+
+[node name="NameEdit" type="LineEdit" parent="Center/Card/Margin/VBox" unique_id=1203229597]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_7hu6k")
+placeholder_text = "Player name"
+max_length = 16
+
+[node name="CreateRow" type="HBoxContainer" parent="Center/Card/Margin/VBox" unique_id=1010562341]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CreatePassword" type="LineEdit" parent="Center/Card/Margin/VBox/CreateRow" unique_id=1004364233]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Password (optional)"
+max_length = 24
+
+[node name="CreateRoom" type="Button" parent="Center/Card/Margin/VBox/CreateRow" unique_id=407954568]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Create room"
+
+[node name="OrLabel" type="Label" parent="Center/Card/Margin/VBox" unique_id=1504579988]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "- or join with a room code -"
+horizontal_alignment = 1
+
+[node name="JoinRow" type="HBoxContainer" parent="Center/Card/Margin/VBox" unique_id=39206507]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="JoinCode" type="LineEdit" parent="Center/Card/Margin/VBox/JoinRow" unique_id=1766480250]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "ROOM CODE"
+alignment = 1
+max_length = 6
+
+[node name="JoinRoom" type="Button" parent="Center/Card/Margin/VBox/JoinRow" unique_id=1652254582]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Join"
+
+[node name="Status" type="Label" parent="Center/Card/Margin/VBox" unique_id=1159647382]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41675407, 8.4830447e-07, 2.1658838e-07, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Center/Card/Margin/VBox" unique_id=1632666989]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"

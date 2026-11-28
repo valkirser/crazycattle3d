@@ -1,0 +1,7 @@
+{
+  "name": "crazycattle-relay",
+  "private": true,
+  "description": "WebSocket relay for Crazy Cattle 3D (Node.js variant of worker.js)",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}

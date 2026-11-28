@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://b35x0vvxjh2vp"]
+
+[ext_resource type="FontFile" uid="uid://dbj10iq6j0ahu" path="res://IMPACT.TTF" id="1_w0633"]
+
+[node name="CheatMenu" type="Control" unique_id=547149096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 5.0
+offset_right = 2.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=19445866]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 382.0
+offset_top = 53.0
+offset_right = 632.0
+offset_bottom = 417.0
+
+[node name="Root" type="VBoxContainer" parent="Panel" unique_id=1476073776]
+layout_mode = 2
+
+[node name="TitleBar" type="RichTextLabel" parent="Panel/Root" unique_id=1036782733]
+texture_filter = 4
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_w0633")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "Cheats"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="PlayerLabel" type="Label" parent="Panel/Root" unique_id=1567575408]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_w0633")
+text = "PLAYER"
+
+[node name="PlayerGrid" type="GridContainer" parent="Panel/Root" unique_id=411763433]
+layout_mode = 2
+columns = 2
+
+[node name="GodMode" type="Button" parent="Panel/Root/PlayerGrid" unique_id=431397522]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "god mode"
+
+[node name="Jump" type="Button" parent="Panel/Root/PlayerGrid" unique_id=323035694]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "jump"
+
+[node name="NoGravity" type="Button" parent="Panel/Root/PlayerGrid" unique_id=1504175406]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "no gravity"
+
+[node name="Speed" type="Button" parent="Panel/Root/PlayerGrid" unique_id=650079811]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "speed"
+
+[node name="SpeedRow" type="HBoxContainer" parent="Panel/Root" unique_id=1895069409]
+layout_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="Panel/Root/SpeedRow" unique_id=2036528236]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_w0633")
+text = "Speed x"
+
+[node name="SpeedSlider" type="HSlider" parent="Panel/Root/SpeedRow" unique_id=1245488320]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 1.0
+max_value = 20.0
+step = 0.1
+value = 3.0
+
+[node name="SpeedSpin" type="SpinBox" parent="Panel/Root/SpeedRow" unique_id=2125029573]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+step = 0.1
+value = 3.0
+
+[node name="SheepLabel" type="Label" parent="Panel/Root" unique_id=879856355]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_w0633")
+text = "SHEEP"
+
+[node name="SheepGrid" type="GridContainer" parent="Panel/Root" unique_id=475128815]
+layout_mode = 2
+columns = 2
+
+[node name="Esp" type="Button" parent="Panel/Root/SheepGrid" unique_id=1143069837]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "ESP"
+
+[node name="FreezeSheep" type="Button" parent="Panel/Root/SheepGrid" unique_id=1538721065]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "freeze cattle"
+
+[node name="CattleSuicide" type="Button" parent="Panel/Root/SheepGrid" unique_id=604072562]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "cattle suicide"
+
+[node name="Boom" type="Button" parent="Panel/Root/SheepGrid" unique_id=1670596524]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "BOOM!"
+
+[node name="WorldLabel" type="Label" parent="Panel/Root" unique_id=1973630956]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_w0633")
+text = "WORLD (extra)"
+
+[node name="TimeRow" type="HBoxContainer" parent="Panel/Root" unique_id=441279335]
+layout_mode = 2
+
+[node name="TimeText" type="Label" parent="Panel/Root/TimeRow" unique_id=57767023]
+layout_mode = 2
+text = "game speed"
+
+[node name="TimeSlider" type="HSlider" parent="Panel/Root/TimeRow" unique_id=1133103234]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.1
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="TimeLabel" type="Label" parent="Panel/Root/TimeRow" unique_id=231773714]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1.00x"
+
+[node name="TimeReset" type="Button" parent="Panel/Root/TimeRow" unique_id=962057358]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1x"
+
+[node name="Sep" type="HSeparator" parent="Panel/Root" unique_id=1192346197]
+layout_mode = 2
+
+[node name="Info" type="Label" parent="Panel/Root" unique_id=1770390509]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_w0633")
+
+[node name="Status" type="Label" parent="Panel/Root" unique_id=1940653721]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_w0633")
+text = "Ready"

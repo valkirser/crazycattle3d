@@ -1,0 +1,418 @@
+[gd_scene format=3 uid="uid://y6m37dbf35ex"]
+
+[ext_resource type="Script" uid="uid://n5f2q12c6bjf" path="res://shared_level.gd" id="1_668rg"]
+[ext_resource type="Texture2D" uid="uid://dsxj822nrn5f1" path="res://oblock.jpg" id="3_7a1jp"]
+[ext_resource type="Texture2D" uid="uid://b8bq16d70p8ye" path="res://asphalt.jpg" id="3_fydib"]
+[ext_resource type="AudioStream" uid="uid://dytisoke64a28" path="res://world1.ogg" id="4_ffpwx"]
+[ext_resource type="PackedScene" uid="uid://csnb4vx5ilv88" path="res://usaplayernode.tscn" id="7_64rl8"]
+[ext_resource type="PackedScene" uid="uid://7eeg8dy6gh1c" path="res://fencircular.glb" id="8_f8qdj"]
+[ext_resource type="PackedScene" uid="uid://b7yjy8icijurg" path="res://stonehouse.glb" id="9_i86wd"]
+[ext_resource type="PackedScene" uid="uid://bgi6iw66hgde1" path="res://usacharacternode.tscn" id="11_usa_sheep"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7b2gm"]
+panorama = ExtResource("3_7a1jp")
+energy_multiplier = 2.97
+
+[sub_resource type="Sky" id="Sky_wetts"]
+sky_material = SubResource("PanoramaSkyMaterial_7b2gm")
+
+[sub_resource type="Environment" id="Environment_0dwx2"]
+background_mode = 2
+background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 0.65
+sky = SubResource("Sky_wetts")
+sky_custom_fov = 76.1
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 4.0
+ssao_enabled = true
+ssao_radius = 1.75
+ssao_intensity = 14.95
+ssil_intensity = 10.27
+fog_light_color = Color(0.756863, 0.796078, 0.819608, 1)
+fog_sky_affect = 0.0
+volumetric_fog_emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ompuh"]
+albedo_texture = ExtResource("3_fydib")
+uv1_scale = Vector3(0.05, 0.05, 0.05)
+uv1_triplanar = true
+grow_amount = -16.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(624.43, 1, 635.964)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(624.43, 1, 635.964)
+
+[node name="Node3D" type="Node3D" unique_id=1780520608]
+script = ExtResource("1_668rg")
+level_id = "chicago"
+sheep_scene = ExtResource("11_usa_sheep")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1078065128]
+environment = SubResource("Environment_0dwx2")
+metadata/high_sdfgi_enabled = false
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1093784357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.3291, -1.01638, -117.341)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=1234320858]
+material_override = SubResource("StandardMaterial3D_ompuh")
+mesh = SubResource("BoxMesh_ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=169092305]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="World1" type="AudioStreamPlayer" parent="." unique_id=1030079209]
+stream = ExtResource("4_ffpwx")
+volume_db = -16.0
+autoplay = true
+bus = &"Music"
+
+[node name="Node3D" parent="." unique_id=368173510 instance=ExtResource("7_64rl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.7776, 0.529594, -71.3798)
+
+[node name="SheepSpawns" type="Node3D" parent="." unique_id=2049371636]
+
+[node name="USASheep01" type="Marker3D" parent="SheepSpawns" unique_id=1972591579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.22102, 0.0162499, 7.24187)
+
+[node name="USASheep02" type="Marker3D" parent="SheepSpawns" unique_id=1138503467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.37029, 0.0162494, 0.651573)
+
+[node name="USASheep03" type="Marker3D" parent="SheepSpawns" unique_id=1099276539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.24261, 0.0162494, -10.3117)
+
+[node name="USASheep04" type="Marker3D" parent="SheepSpawns" unique_id=927083110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.9622, 0.0162494, -4.57256)
+
+[node name="USASheep05" type="Marker3D" parent="SheepSpawns" unique_id=535971319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.0814, 0.0162456, -21.9001)
+
+[node name="USASheep06" type="Marker3D" parent="SheepSpawns" unique_id=488930450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.021, 0.0162342, 8.75125)
+
+[node name="USASheep07" type="Marker3D" parent="SheepSpawns" unique_id=1090223051]
+transform = Transform3D(0.274094, 0, 0.961703, 0, 1, 0, -0.961703, 0, 0.274094, 45.8933, 0.0162494, 49.713)
+
+[node name="USASheep08" type="Marker3D" parent="SheepSpawns" unique_id=275712827]
+transform = Transform3D(0.940383, 0, -0.340117, 0, 1, 0, 0.340117, 0, 0.940383, -32.2002, 0.0162418, -40.665)
+
+[node name="USASheep09" type="Marker3D" parent="SheepSpawns" unique_id=157021237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6205, 0.016257, -51.9209)
+
+[node name="USASheep10" type="Marker3D" parent="SheepSpawns" unique_id=41907231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3154, 0.0162494, -84.8732)
+
+[node name="USASheep11" type="Marker3D" parent="SheepSpawns" unique_id=1782444252]
+transform = Transform3D(0.825744, 0, 0.564045, 0, 1, 0, -0.564045, 0, 0.825744, -22.5633, 0.0162494, -82.4505)
+
+[node name="USASheep12" type="Marker3D" parent="SheepSpawns" unique_id=429190753]
+transform = Transform3D(-0.456135, 0, 0.88991, 0, 1, 0, -0.88991, 0, -0.456135, -73.544, 0.0162494, -52.9303)
+
+[node name="USASheep13" type="Marker3D" parent="SheepSpawns" unique_id=1084554201]
+transform = Transform3D(0.876559, 0, 0.481295, 0, 1, 0, -0.481295, 0, 0.876559, -58.6344, 0.0162494, -110.674)
+
+[node name="USASheep14" type="Marker3D" parent="SheepSpawns" unique_id=1532122990]
+transform = Transform3D(0.27827, 0, 0.960503, 0, 1, 0, -0.960503, 0, 0.27827, -104.869, 0.0162494, -86.1594)
+
+[node name="USASheep15" type="Marker3D" parent="SheepSpawns" unique_id=239511629]
+transform = Transform3D(-0.602707, 0, 0.797963, 0, 1, 0, -0.797963, 0, -0.602707, -86.3395, 0.0162342, 0.56641)
+
+[node name="USASheep16" type="Marker3D" parent="SheepSpawns" unique_id=700686922]
+transform = Transform3D(0.622187, 0, -0.782869, 0, 1, 0, 0.782869, 0, 0.622187, 25.782, 0.0162647, -130.294)
+
+[node name="USASheep17" type="Marker3D" parent="SheepSpawns" unique_id=1115150737]
+transform = Transform3D(0.493365, 0, -0.869822, 0, 1, 0, 0.869822, 0, 0.493365, 77.4978, 0.0162647, -86.3041)
+
+[node name="USASheep18" type="Marker3D" parent="SheepSpawns" unique_id=589440389]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -34.9147, 0.0162499, 8.39075)
+
+[node name="USASheep19" type="Marker3D" parent="SheepSpawns" unique_id=1345693138]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -23.2921, 0.0162494, 8.97578)
+
+[node name="USASheep20" type="Marker3D" parent="SheepSpawns" unique_id=1223175211]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -27.455, 0.0162494, -7.99996)
+
+[node name="USASheep21" type="Marker3D" parent="SheepSpawns" unique_id=503034366]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -8.52501, 0.0162494, 13.682)
+
+[node name="USASheep22" type="Marker3D" parent="SheepSpawns" unique_id=486541835]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -24.2658, 0.0162456, -20.1463)
+
+[node name="USASheep23" type="Marker3D" parent="SheepSpawns" unique_id=571529327]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -62.6911, 0.0162342, -10.9274)
+
+[node name="USASheep24" type="Marker3D" parent="SheepSpawns" unique_id=1049968435]
+transform = Transform3D(0.540842, 0, -0.841124, 0, 1, 0, 0.841124, 0, 0.540842, -30.4523, 0.0162418, -48.4851)
+
+[node name="USASheep25" type="Marker3D" parent="SheepSpawns" unique_id=1902772584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.922432, 0.0162499, -11.684239)
+
+[node name="USASheep26" type="Marker3D" parent="SheepSpawns" unique_id=1794812349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.51374, 0.0162494, -18.274536)
+
+[node name="USASheep27" type="Marker3D" parent="SheepSpawns" unique_id=1070662820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.900842, 0.0162494, -29.237808)
+
+[node name="USASheep28" type="Marker3D" parent="SheepSpawns" unique_id=992825574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.10565, 0.0162494, -23.498669)
+
+[node name="USASheep29" type="Marker3D" parent="SheepSpawns" unique_id=962528734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.062052, 0.0162456, -40.82621)
+
+[node name="USASheep30" type="Marker3D" parent="SheepSpawns" unique_id=1377934913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.877548, 0.0162342, -10.174859)
+
+[node name="USASheep31" type="Marker3D" parent="SheepSpawns" unique_id=1567858659]
+transform = Transform3D(0.274094, 0, 0.961703, 0, 1, 0, -0.961703, 0, 0.274094, 62.03675, 0.0162494, 30.786892)
+
+[node name="USASheep32" type="Marker3D" parent="SheepSpawns" unique_id=526106391]
+transform = Transform3D(0.940383, 0, -0.340117, 0, 1, 0, 0.340117, 0, 0.940383, -16.056747, 0.0162418, -59.59111)
+
+[node name="USASheep33" type="Marker3D" parent="SheepSpawns" unique_id=1007688388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.763954, 0.016257, -70.84701)
+
+[node name="USASheep34" type="Marker3D" parent="SheepSpawns" unique_id=315927149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.45885, 0.0162494, -103.79931)
+
+[node name="USASheep35" type="Marker3D" parent="SheepSpawns" unique_id=142073036]
+transform = Transform3D(0.825744, 0, 0.564045, 0, 1, 0, -0.564045, 0, 0.825744, -6.4198475, 0.0162494, -101.37661)
+
+[node name="USASheep36" type="Marker3D" parent="SheepSpawns" unique_id=1161311007]
+transform = Transform3D(-0.456135, 0, 0.88991, 0, 1, 0, -0.88991, 0, -0.456135, -57.400547, 0.0162494, -71.856415)
+
+[node name="USASheep37" type="Marker3D" parent="SheepSpawns" unique_id=1424677812]
+transform = Transform3D(0.876559, 0, 0.481295, 0, 1, 0, -0.481295, 0, 0.876559, -42.490948, 0.0162494, -129.60011)
+
+[node name="USASheep38" type="Marker3D" parent="SheepSpawns" unique_id=712774618]
+transform = Transform3D(0.27827, 0, 0.960503, 0, 1, 0, -0.960503, 0, 0.27827, -88.725555, 0.0162494, -105.08551)
+
+[node name="USASheep39" type="Marker3D" parent="SheepSpawns" unique_id=2032481002]
+transform = Transform3D(-0.602707, 0, 0.797963, 0, 1, 0, -0.797963, 0, -0.602707, -70.196045, 0.0162342, -18.3597)
+
+[node name="USASheep40" type="Marker3D" parent="SheepSpawns" unique_id=759940938]
+transform = Transform3D(0.622187, 0, -0.782869, 0, 1, 0, 0.782869, 0, 0.622187, -3.1466064, 0.0162647, -133.59662)
+
+[node name="USASheep41" type="Marker3D" parent="SheepSpawns" unique_id=1463068154]
+transform = Transform3D(0.493365, 0, -0.869822, 0, 1, 0, 0.869822, 0, 0.493365, 67.55311, 0.0162647, -105.23021)
+
+[node name="USASheep42" type="Marker3D" parent="SheepSpawns" unique_id=1214313501]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -18.771248, 0.0162499, -10.535359)
+
+[node name="USASheep43" type="Marker3D" parent="SheepSpawns" unique_id=1351850653]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -7.148649, 0.0162494, -13.886073)
+
+[node name="USASheep44" type="Marker3D" parent="SheepSpawns" unique_id=1056574408]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -11.311548, 0.0162494, -26.92607)
+
+[node name="USASheep45" type="Marker3D" parent="SheepSpawns" unique_id=734364189]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, 7.6184416, 0.0162494, -5.244109)
+
+[node name="USASheep46" type="Marker3D" parent="SheepSpawns" unique_id=491096622]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -8.122349, 0.0162456, -39.07241)
+
+[node name="USASheep47" type="Marker3D" parent="SheepSpawns" unique_id=2029115073]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -46.54765, 0.0162342, -29.853508)
+
+[node name="USASheep48" type="Marker3D" parent="SheepSpawns" unique_id=325577947]
+transform = Transform3D(0.540842, 0, -0.841124, 0, 1, 0, 0.841124, 0, 0.540842, -14.308847, 0.0162418, -67.41121)
+
+[node name="USASheep49" type="Marker3D" parent="SheepSpawns" unique_id=15111072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.922432, 0.0162499, 18.3555)
+
+[node name="USASheep50" type="Marker3D" parent="SheepSpawns" unique_id=2049308989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.51374, 0.0162494, 11.765203)
+
+[node name="USASheep51" type="Marker3D" parent="SheepSpawns" unique_id=450313188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.900842, 0.0162494, 0.8019314)
+
+[node name="USASheep52" type="Marker3D" parent="SheepSpawns" unique_id=829149530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.10565, 0.0162494, 6.541071)
+
+[node name="USASheep53" type="Marker3D" parent="SheepSpawns" unique_id=259781227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.062052, 0.0162456, -10.78647)
+
+[node name="USASheep54" type="Marker3D" parent="SheepSpawns" unique_id=1938181090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.877548, 0.0162342, 19.86488)
+
+[node name="USASheep55" type="Marker3D" parent="SheepSpawns" unique_id=514574040]
+transform = Transform3D(0.274094, 0, 0.961703, 0, 1, 0, -0.961703, 0, 0.274094, 62.03675, 0.0162494, 8.005009)
+
+[node name="USASheep56" type="Marker3D" parent="SheepSpawns" unique_id=2028709856]
+transform = Transform3D(0.940383, 0, -0.340117, 0, 1, 0, 0.340117, 0, 0.940383, -16.056747, 0.0162418, -29.55137)
+
+[node name="USASheep57" type="Marker3D" parent="SheepSpawns" unique_id=55277297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.763954, 0.016257, -40.807266)
+
+[node name="USASheep58" type="Marker3D" parent="SheepSpawns" unique_id=1907312889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.45885, 0.0162494, -73.75957)
+
+[node name="USASheep59" type="Marker3D" parent="SheepSpawns" unique_id=459742641]
+transform = Transform3D(0.825744, 0, 0.564045, 0, 1, 0, -0.564045, 0, 0.825744, -6.4198475, 0.0162494, -71.33687)
+
+[node name="USASheep60" type="Marker3D" parent="SheepSpawns" unique_id=1469316783]
+transform = Transform3D(-0.456135, 0, 0.88991, 0, 1, 0, -0.88991, 0, -0.456135, -57.400547, 0.0162494, -41.816673)
+
+[node name="USASheep61" type="Marker3D" parent="SheepSpawns" unique_id=492991151]
+transform = Transform3D(0.876559, 0, 0.481295, 0, 1, 0, -0.481295, 0, 0.876559, -42.490948, 0.0162494, -99.56037)
+
+[node name="USASheep62" type="Marker3D" parent="SheepSpawns" unique_id=595738846]
+transform = Transform3D(0.27827, 0, 0.960503, 0, 1, 0, -0.960503, 0, 0.27827, -88.725555, 0.0162494, -75.04577)
+
+[node name="USASheep63" type="Marker3D" parent="SheepSpawns" unique_id=856227230]
+transform = Transform3D(-0.602707, 0, 0.797963, 0, 1, 0, -0.797963, 0, -0.602707, -70.196045, 0.0162342, 11.68004)
+
+[node name="USASheep64" type="Marker3D" parent="SheepSpawns" unique_id=808445790]
+transform = Transform3D(0.622187, 0, -0.782869, 0, 1, 0, 0.782869, 0, 0.622187, 41.925453, 0.0162647, -119.18038)
+
+[node name="USASheep65" type="Marker3D" parent="SheepSpawns" unique_id=1234164066]
+transform = Transform3D(0.493365, 0, -0.869822, 0, 1, 0, 0.869822, 0, 0.493365, 93.64125, 0.0162647, -75.19047)
+
+[node name="USASheep66" type="Marker3D" parent="SheepSpawns" unique_id=253636263]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -18.771248, 0.0162499, 19.50438)
+
+[node name="USASheep67" type="Marker3D" parent="SheepSpawns" unique_id=2044475386]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -7.148649, 0.0162494, 20.089409)
+
+[node name="USASheep68" type="Marker3D" parent="SheepSpawns" unique_id=1676506017]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -11.311548, 0.0162494, 3.1136703)
+
+[node name="USASheep69" type="Marker3D" parent="SheepSpawns" unique_id=570778981]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, 7.6184416, 0.0162494, 24.795631)
+
+[node name="USASheep70" type="Marker3D" parent="SheepSpawns" unique_id=1201849199]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -8.122349, 0.0162456, -9.032671)
+
+[node name="USASheep71" type="Marker3D" parent="SheepSpawns" unique_id=1951620861]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -46.54765, 0.0162342, 0.18623161)
+
+[node name="USASheep72" type="Marker3D" parent="SheepSpawns" unique_id=1202785422]
+transform = Transform3D(0.540842, 0, -0.841124, 0, 1, 0, 0.841124, 0, 0.540842, -14.308847, 0.0162418, -37.371468)
+
+[node name="USASheep73" type="Marker3D" parent="SheepSpawns" unique_id=763608198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.914764, 0.0162499, -2.4141693)
+
+[node name="USASheep74" type="Marker3D" parent="SheepSpawns" unique_id=1059657459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.506073, 0.0162494, -9.004465)
+
+[node name="USASheep75" type="Marker3D" parent="SheepSpawns" unique_id=1064309757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.893173, 0.0162494, -19.967737)
+
+[node name="USASheep76" type="Marker3D" parent="SheepSpawns" unique_id=1314536638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.097984, 0.0162494, -14.228598)
+
+[node name="USASheep77" type="Marker3D" parent="SheepSpawns" unique_id=1276998051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.054384, 0.0162456, -31.556139)
+
+[node name="USASheep78" type="Marker3D" parent="SheepSpawns" unique_id=640940651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8852158, 0.0162342, -0.904789)
+
+[node name="USASheep79" type="Marker3D" parent="SheepSpawns" unique_id=1824357048]
+transform = Transform3D(0.274094, 0, 0.961703, 0, 1, 0, -0.961703, 0, 0.274094, 25.729568, 0.0162494, 40.05696)
+
+[node name="USASheep97" type="Marker3D" parent="SheepSpawns" unique_id=669165687]
+transform = Transform3D(0.274094, 0, 0.961703, 0, 1, 0, -0.961703, 0, 0.274094, -43.095463, 0.0162494, 49.713)
+
+[node name="USASheep98" type="Marker3D" parent="SheepSpawns" unique_id=1041165978]
+transform = Transform3D(0.274094, 0, 0.961703, 0, 1, 0, -0.961703, 0, 0.274094, -26.952011, 0.0162494, 30.786892)
+
+[node name="USASheep99" type="Marker3D" parent="SheepSpawns" unique_id=938413583]
+transform = Transform3D(0.274094, 0, 0.961703, 0, 1, 0, -0.961703, 0, 0.274094, -26.952011, 0.0162494, 60.82663)
+
+[node name="USASheep100" type="Marker3D" parent="SheepSpawns" unique_id=1939938129]
+transform = Transform3D(0.274094, 0, 0.961703, 0, 1, 0, -0.961703, 0, 0.274094, -10.959679, 0.0162494, 40.05696)
+
+[node name="USASheep80" type="Marker3D" parent="SheepSpawns" unique_id=7523629]
+transform = Transform3D(0.940383, 0, -0.340117, 0, 1, 0, 0.340117, 0, 0.940383, -0.06441498, 0.0162418, -50.321037)
+
+[node name="USASheep81" type="Marker3D" parent="SheepSpawns" unique_id=2023407633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.756287, 0.016257, -61.576935)
+
+[node name="USASheep82" type="Marker3D" parent="SheepSpawns" unique_id=1713970486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.451183, 0.0162494, -94.529236)
+
+[node name="USASheep83" type="Marker3D" parent="SheepSpawns" unique_id=1049364947]
+transform = Transform3D(0.825744, 0, 0.564045, 0, 1, 0, -0.564045, 0, 0.825744, 9.572485, 0.0162494, -92.10654)
+
+[node name="USASheep84" type="Marker3D" parent="SheepSpawns" unique_id=1515580949]
+transform = Transform3D(-0.456135, 0, 0.88991, 0, 1, 0, -0.88991, 0, -0.456135, -41.408215, 0.0162494, -62.58634)
+
+[node name="USASheep85" type="Marker3D" parent="SheepSpawns" unique_id=1144169540]
+transform = Transform3D(0.876559, 0, 0.481295, 0, 1, 0, -0.481295, 0, 0.876559, -26.498615, 0.0162494, -120.33004)
+
+[node name="USASheep86" type="Marker3D" parent="SheepSpawns" unique_id=1842273161]
+transform = Transform3D(0.27827, 0, 0.960503, 0, 1, 0, -0.960503, 0, 0.27827, -72.73322, 0.0162494, -95.81544)
+
+[node name="USASheep87" type="Marker3D" parent="SheepSpawns" unique_id=482338072]
+transform = Transform3D(-0.602707, 0, 0.797963, 0, 1, 0, -0.797963, 0, -0.602707, -54.203712, 0.0162342, -9.089628)
+
+[node name="USASheep88" type="Marker3D" parent="SheepSpawns" unique_id=1982501053]
+transform = Transform3D(0.622187, 0, -0.782869, 0, 1, 0, 0.782869, 0, 0.622187, 13.984695, 0.0162647, -139.95004)
+
+[node name="USASheep89" type="Marker3D" parent="SheepSpawns" unique_id=427956388]
+transform = Transform3D(0.493365, 0, -0.869822, 0, 1, 0, 0.869822, 0, 0.493365, 82.05256, 0.0162647, -37.263573)
+
+[node name="USASheep90" type="Marker3D" parent="SheepSpawns" unique_id=223949347]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -2.7789154, 0.0162499, -1.2652893)
+
+[node name="USASheep91" type="Marker3D" parent="SheepSpawns" unique_id=393884735]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, 16.048595, 0.0162494, -0.6802597)
+
+[node name="USASheep92" type="Marker3D" parent="SheepSpawns" unique_id=189134022]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, 4.680784, 0.0162494, -17.655998)
+
+[node name="USASheep93" type="Marker3D" parent="SheepSpawns" unique_id=647571732]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, 23.610775, 0.0162494, 4.025963)
+
+[node name="USASheep94" type="Marker3D" parent="SheepSpawns" unique_id=473560020]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, 7.8699837, 0.0162456, -29.80234)
+
+[node name="USASheep95" type="Marker3D" parent="SheepSpawns" unique_id=1227279912]
+transform = Transform3D(0.79468, 0, -0.607029, 0, 1, 0, 0.607029, 0, 0.79468, -30.555317, 0.0162342, -20.583437)
+
+[node name="USASheep96" type="Marker3D" parent="SheepSpawns" unique_id=577937051]
+transform = Transform3D(0.540842, 0, -0.841124, 0, 1, 0, 0.841124, 0, 0.540842, 1.683485, 0.0162418, -58.141136)
+
+[node name="fencircular" parent="." unique_id=142377836 instance=ExtResource("8_f8qdj")]
+transform = Transform3D(4.15097, 0, 0, 0, 3.49015, 0, 0, 0, 4.15097, -7.90337, 2.39774, -48.269)
+
+[node name="stonehouse3" parent="." unique_id=2011851099 instance=ExtResource("9_i86wd")]
+transform = Transform3D(6.09384, 0, 7.92875, 0, 10, 0, -7.92875, 0, 6.09384, -180.26886, 7.65847, -146.53078)
+
+[node name="stonehouse4" parent="." unique_id=770834620 instance=ExtResource("9_i86wd")]
+transform = Transform3D(-1.4175382, 0, 9.899019, 0, 10.000001, 0, -9.899019, 0, -1.4175382, -210.954, 7.65847, -45.79976)
+
+[node name="stonehouse5" parent="." unique_id=1647009931 instance=ExtResource("9_i86wd")]
+transform = Transform3D(-9.849974, 0, -1.7256908, 0, 10.000001, 0, 1.7256908, 0, -9.849974, -155.27945, 7.65847, 93.107544)
+
+[node name="stonehouse6" parent="." unique_id=788593485 instance=ExtResource("9_i86wd")]
+transform = Transform3D(-9.235333, 0, 3.835184, 0, 10.000001, 0, -3.835184, 0, -9.235333, 8.1731415, 7.65847, 129.54831)
+
+[node name="stonehouse7" parent="." unique_id=102427738 instance=ExtResource("9_i86wd")]
+transform = Transform3D(9.620077, 0, 2.7302265, 0, 10, 0, -2.7302265, 0, 9.620077, 153.49104, 7.65847, 62.482727)
+
+[node name="stonehouse15" parent="." unique_id=1877181137 instance=ExtResource("9_i86wd")]
+transform = Transform3D(9.007967, 0, -4.342411, 0, 9.999999, 0, 4.342411, 0, 9.007967, 153.49104, 7.65847, -14.761124)
+
+[node name="stonehouse8" parent="." unique_id=1453704309 instance=ExtResource("9_i86wd")]
+transform = Transform3D(-3.0962481, 0, 9.508588, 0, 9.999999, 0, -9.508588, 0, -3.0962481, 153.49104, 7.65847, -84.61576)
+
+[node name="stonehouse9" parent="." unique_id=204864166 instance=ExtResource("9_i86wd")]
+transform = Transform3D(9.864488, 0, -1.6406937, 0, 10, 0, 1.6406937, 0, 9.864488, 117.38634, 7.65847, -179.40723)
+
+[node name="stonehouse10" parent="." unique_id=1039392431 instance=ExtResource("9_i86wd")]
+transform = Transform3D(9.4554615, 0, 3.2548802, 0, 9.999999, 0, -3.2548802, 0, 9.4554615, 8.784584, 7.65847, -234.72101)
+
+[node name="stonehouse11" parent="." unique_id=1892782163 instance=ExtResource("9_i86wd")]
+transform = Transform3D(8.622648, 0, -5.0645766, 0, 10, 0, 5.0645766, 0, 8.622648, -99.93491, 7.65847, -216.00006)
+
+[node name="stonehouse12" parent="." unique_id=1934606644 instance=ExtResource("9_i86wd")]
+transform = Transform3D(5.946816, 0, -8.039615, 0, 10, 0, 8.039615, 0, 5.946816, -179.78287, 7.65847, 22.440155)
+
+[node name="stonehouse13" parent="." unique_id=1402258831 instance=ExtResource("9_i86wd")]
+transform = Transform3D(5.1582904, 0, -8.5669155, 0, 10, 0, 8.5669155, 0, 5.1582904, 71.83064, 7.65847, 95.88016)
+
+[node name="stonehouse14" parent="." unique_id=632963782 instance=ExtResource("9_i86wd")]
+transform = Transform3D(-8.007073, 0, -5.990557, 0, 9.999999, 0, 5.990557, 0, -8.007073, -76.693924, 7.65847, 107.337524)

@@ -1,0 +1,326 @@
+[gd_scene format=3 uid="uid://dqjk8t20liqca"]
+
+[ext_resource type="Theme" uid="uid://cmdk71mjic3hw" path="res://mp_theme.tres" id="1_6ohly"]
+[ext_resource type="Script" uid="uid://c4224jhsyetsa" path="res://mp_lobby.gd" id="2_tm7ji"]
+[ext_resource type="FontFile" uid="uid://dbj10iq6j0ahu" path="res://IMPACT.TTF" id="3_2ln5w"]
+[ext_resource type="Texture2D" uid="uid://dtm54a4i2ufne" path="res://mp_background.png" id="3_u8vdu"]
+[ext_resource type="FontFile" uid="uid://cvvi6o8v4r7dh" path="res://ariblk.ttf" id="4_tm7ji"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aiiv4"]
+
+[sub_resource type="Theme" id="Theme_w4oin"]
+default_font = ExtResource("4_tm7ji")
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0.545924, 0.934453, 1)
+Button/colors/font_hover_pressed_color = Color(0.0536234, 0, 0.872918, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.160392, 0.185003, 1, 1)
+Button/font_sizes/font_size = 12
+Button/fonts/font = ExtResource("4_tm7ji")
+Panel/styles/panel = SubResource("StyleBoxEmpty_aiiv4")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4g60y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4hy44"]
+
+[node name="MPLobby" type="Control" unique_id=1445149244]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_6ohly")
+script = ExtResource("2_tm7ji")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1069713244]
+position = Vector2(320, 240)
+texture = ExtResource("3_u8vdu")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1727769532]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=78199879]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Margin/VBox" unique_id=498392507]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Margin/VBox/Header" unique_id=2007828891]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_2ln5w")
+theme_override_font_sizes/font_size = 24
+text = "LOBBY"
+
+[node name="CodeLabel" type="Label" parent="Margin/VBox/Header" unique_id=115078375]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Room code:"
+
+[node name="RoomCode" type="Label" parent="Margin/VBox/Header" unique_id=407621977]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "------"
+
+[node name="LockState" type="Label" parent="Margin/VBox/Header" unique_id=727020846]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41675407, 8.4830447e-07, 2.1658838e-07, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="CopyCode" type="Button" parent="Margin/VBox/Header" unique_id=1085203197]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_w4oin")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_tm7ji")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4g60y")
+text = "Copy"
+
+[node name="Body" type="HBoxContainer" parent="Margin/VBox" unique_id=525671861]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="SettingsPanel" type="PanelContainer" parent="Margin/VBox/Body" unique_id=1100354793]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+theme = ExtResource("1_6ohly")
+
+[node name="Margin" type="MarginContainer" parent="Margin/VBox/Body/SettingsPanel" unique_id=1722388364]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Grid" type="GridContainer" parent="Margin/VBox/Body/SettingsPanel/Margin" unique_id=152383591]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="ModeLabel" type="Label" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=992650324]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Game mode"
+
+[node name="Mode" type="OptionButton" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=287003698]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MapLabel" type="Label" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=1823998231]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Map"
+
+[node name="MapSel" type="OptionButton" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=1570603275]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TeamsLabel" type="Label" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=1541611337]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Teams"
+
+[node name="Teams" type="OptionButton" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=528541344]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_6ohly")
+
+[node name="BotsLabel" type="Label" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=894901289]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Bots"
+
+[node name="BotsRow" type="HBoxContainer" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=1987416294]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Bots" type="SpinBox" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid/BotsRow" unique_id=1295436469]
+unique_name_in_owner = true
+layout_mode = 2
+value = 10.0
+
+[node name="BotsHint" type="Label" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid/BotsRow" unique_id=809412583]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="MaxLabel" type="Label" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=1257476015]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Max players"
+
+[node name="MaxPlayers" type="SpinBox" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=800466245]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_6ohly")
+min_value = 2.0
+max_value = 12.0
+value = 4.0
+
+[node name="PasswordLabel" type="Label" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=1669091843]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Password"
+
+[node name="PasswordRow" type="HBoxContainer" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid" unique_id=471463263]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Password" type="LineEdit" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid/PasswordRow" unique_id=2135733012]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_6ohly")
+placeholder_text = "empty = open room"
+max_length = 24
+
+[node name="SetPassword" type="Button" parent="Margin/VBox/Body/SettingsPanel/Margin/Grid/PasswordRow" unique_id=1055487390]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_w4oin")
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("4_tm7ji")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4hy44")
+text = "Set"
+
+[node name="PlayersPanel" type="PanelContainer" parent="Margin/VBox/Body" unique_id=1923294828]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="Margin" type="MarginContainer" parent="Margin/VBox/Body/PlayersPanel" unique_id=921545703]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Body/PlayersPanel/Margin" unique_id=412131106]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PlayersTitle" type="Label" parent="Margin/VBox/Body/PlayersPanel/Margin/VBox" unique_id=1862000151]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Players"
+
+[node name="PlayerList" type="ItemList" parent="Margin/VBox/Body/PlayersPanel/Margin/VBox" unique_id=416550104]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_6ohly")
+theme_override_fonts/font = ExtResource("3_2ln5w")
+theme_override_font_sizes/font_size = 16
+
+[node name="Status" type="Label" parent="Margin/VBox" unique_id=775038908]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41675407, 8.4830447e-07, 2.1658838e-07, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="Footer" type="HBoxContainer" parent="Margin/VBox" unique_id=1250204274]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Leave" type="Button" parent="Margin/VBox/Footer" unique_id=1542642256]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_w4oin")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_tm7ji")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4g60y")
+text = "Leave room"
+
+[node name="Spacer" type="Control" parent="Margin/VBox/Footer" unique_id=289141557]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Start" type="Button" parent="Margin/VBox/Footer" unique_id=1219714946]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_w4oin")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_tm7ji")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4g60y")
+text = "START MATCH"

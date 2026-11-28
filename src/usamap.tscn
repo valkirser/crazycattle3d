@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://boc8321f5rdnf"]
+
+[ext_resource type="Script" uid="uid://b6bmvkapvntsx" path="res://usamap.gd" id="1_r1wq4"]
+[ext_resource type="Texture2D" uid="uid://j5g40lh2ndow" path="res://usa.png" id="2_j7pjj"]
+[ext_resource type="FontFile" uid="uid://cvvi6o8v4r7dh" path="res://ariblk.ttf" id="3_rmje8"]
+[ext_resource type="AudioStream" uid="uid://daax0sm4wiefg" path="res://uihover.wav" id="4_kss7s"]
+[ext_resource type="AudioStream" uid="uid://dh6pm2jo1420s" path="res://uipress.wav" id="5_piwel"]
+[ext_resource type="AudioStream" uid="uid://chbwgwjhw1tmf" path="res://uirelease.wav" id="6_khple"]
+[ext_resource type="Texture2D" uid="uid://ciby07ecbmnm2" path="res://yes.png" id="7_meu71"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aiiv4"]
+
+[sub_resource type="Theme" id="Theme_w4oin"]
+default_font = ExtResource("3_rmje8")
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0.545924, 0.934453, 1)
+Button/colors/font_hover_pressed_color = Color(0.0536234, 0, 0.872918, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.160392, 0.185003, 1, 1)
+Button/font_sizes/font_size = 12
+Button/fonts/font = ExtResource("3_rmje8")
+Panel/styles/panel = SubResource("StyleBoxEmpty_aiiv4")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4g60y"]
+
+[node name="Node2D" type="Node2D" unique_id=1710513687]
+script = ExtResource("1_r1wq4")
+
+[node name="Usamap" type="Sprite2D" parent="." unique_id=2144972071]
+position = Vector2(320, 240)
+texture = ExtResource("2_j7pjj")
+
+[node name="chi" type="Button" parent="Usamap" unique_id=1088778735]
+offset_left = 61.0
+offset_top = -54.0
+offset_right = 108.0
+offset_bottom = -36.0
+scale = Vector2(1.76892, 1.76892)
+theme = SubResource("Theme_w4oin")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_rmje8")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4g60y")
+disabled = true
+text = "Chicago"
+alignment = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="return" type="Button" parent="Usamap" unique_id=2056268061]
+offset_left = -304.0
+offset_top = 208.0
+offset_right = -173.0
+offset_bottom = 226.0
+scale = Vector2(1.20892, 1.20892)
+theme = SubResource("Theme_w4oin")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_rmje8")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4g60y")
+text = "Back to Mode Selector"
+alignment = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="return2" type="Button" parent="Usamap" unique_id=1756894745]
+visible = false
+offset_left = 200.0
+offset_top = 208.0
+offset_right = 331.0
+offset_bottom = 226.0
+scale = Vector2(1.20892, 1.20892)
+theme = SubResource("Theme_w4oin")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_rmje8")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_4g60y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4g60y")
+text = "Trophy Room"
+alignment = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Uihover" type="AudioStreamPlayer" parent="Usamap" unique_id=1281607618]
+stream = ExtResource("4_kss7s")
+volume_db = -10.0
+mix_target = 2
+max_polyphony = 6
+
+[node name="Uipress" type="AudioStreamPlayer" parent="Usamap" unique_id=1119874875]
+stream = ExtResource("5_piwel")
+volume_db = -10.0
+mix_target = 2
+
+[node name="Uirelease" type="AudioStreamPlayer" parent="Usamap" unique_id=1185771553]
+stream = ExtResource("6_khple")
+volume_db = -10.0
+mix_target = 2
+
+[node name="Yes" type="Sprite2D" parent="Usamap" unique_id=735835111]
+visible = false
+position = Vector2(171, -35)
+texture = ExtResource("7_meu71")
+
+[connection signal="button_down" from="Usamap/return" to="." method="_on_return_button_down"]
+[connection signal="mouse_entered" from="Usamap/return" to="." method="_on_return_mouse_entered"]
+[connection signal="pressed" from="Usamap/return" to="." method="_on_return_pressed"]
+[connection signal="button_down" from="Usamap/return2" to="." method="_on_return_2_button_down"]
+[connection signal="mouse_entered" from="Usamap/return2" to="." method="_on_return_2_mouse_entered"]
+[connection signal="pressed" from="Usamap/return2" to="." method="_on_return_2_pressed"]
