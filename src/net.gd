@@ -24,7 +24,7 @@ const NET_VERSION := 5
 # Deploy relay/worker.js to Cloudflare Workers (free, see README_MULTIPLAYER.md) and put its address here, e.g.
 #   const RELAY_URL := "wss://crazycattle-relay.yourname.workers.dev"
 # Players can also override it without rebuilding by writing the address into user://relay_url.txt
-const RELAY_URL := ""
+const RELAY_URL := "https://crazycattle-relay.valkirser.workers.dev/"
 const RELAY_KEY := "R"                              # room codes that start with R use the relay
 const RELAY_FILE := "user://relay_url.txt"
 const BROKER_KEYS := "ABCD"                       # first letter of the room code -> broker index
