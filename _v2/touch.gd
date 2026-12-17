@@ -4,14 +4,14 @@ extends CanvasLayer
 func _ready():
 	layer = 25
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_button("left", "←", 40, 442)
-	_button("right", "→", 112, 442)
-	_button("horn", "BAA", 442, 442)
-	_button("back", "↓", 523, 442)
-	_button("forward", "↑", 598, 442)
-	_button("pause", "Ⅱ", 601, 38)
+	_button("left", 40, 442)
+	_button("right", 112, 442)
+	_button("horn", 442, 442)
+	_button("back", 523, 442)
+	_button("forward", 598, 442)
+	_button("pause", 601, 38)
 
-func _button(action_name: String, caption: String, x: int, y: int):
+func _button(action_name: String, x: int, y: int):
 	var key := TouchScreenButton.new()
 	key.position = Vector2(x, y)
 	var hit := CircleShape2D.new()
@@ -25,7 +25,20 @@ func _button(action_name: String, caption: String, x: int, y: int):
 	label.size = Vector2(60, 60)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.text = caption
+	if action_name == "horn":
+		label.text = "BAA"
+	else:
+		var symbol := Polygon2D.new()
+		symbol.position = Vector2(30,30)
+		if action_name == "pause":
+			symbol.polygon = PackedVector2Array([Vector2(-9,-11),Vector2(-3,-11),Vector2(-3,11),Vector2(-9,11)])
+			var second := symbol.duplicate() as Polygon2D
+			second.position.x += 12
+			label.add_child(second)
+		else:
+			symbol.rotation_degrees = {"left":180,"right":0,"back":90,"forward":-90}[action_name]
+			symbol.polygon = PackedVector2Array([Vector2(-13,-3),Vector2(3,-3),Vector2(-2,-9),Vector2(2,-13),Vector2(15,0),Vector2(2,13),Vector2(-2,9),Vector2(3,3),Vector2(-13,3)])
+		label.add_child(symbol)
 	label.add_theme_font_size_override("font_size", 17 if action_name == "horn" else 26)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()

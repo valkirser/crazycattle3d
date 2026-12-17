@@ -18,11 +18,18 @@ if (parent === window) location.replace('../');
 else if (typeof Engine === 'undefined') notify({error:'Game files unavailable. Try again.'});
 else if (Engine.getMissingFeatures({threads:false}).length) notify({error:'This game needs a WebGL 2 browser with hardware acceleration.'});
 else {
-  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":26459964,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
-  engine.startGame({
+  const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":26460380,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  // Keep the classic site's offline cache from reusing an older test pack.
+  const pack = config.executable + '.pck';
+  const url = pack + '?v=' + config.fileSizes[pack];
+  config.fileSizes[url] = config.fileSizes[pack];
+  const engine = new Engine({...config,
     onProgress: (done,total) => {if (total) notify({progress:Math.min(done/total,1)});},
     onExit: () => notify('cattle:exit')
-  }).then(() => {
+  });
+  Promise.all([engine.init(config.executable), engine.preloadFile(url,pack)])
+  .then(() => engine.start({args:['--main-pack',pack,...config.args]}))
+  .then(() => {
     document.getElementById('canvas').focus();
     notify({ready:true});
   }).catch(error => {
