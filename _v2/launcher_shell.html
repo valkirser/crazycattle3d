@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>CrazyCattle 3D</title>
+<style>body{margin:0;background:#000;overflow:hidden}canvas{display:block;outline:none;touch-action:none}</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<script src="$GODOT_URL"></script>
+<script>
+const notify = data => window.parent.postMessage(data,location.origin);
+if (parent === window) location.replace('../');
+else if (typeof Engine === 'undefined') notify({error:'Game files unavailable. Try again.'});
+else if (Engine.getMissingFeatures({threads:false}).length) notify({error:'This game needs a WebGL 2 browser with hardware acceleration.'});
+else {
+  const engine = new Engine($GODOT_CONFIG);
+  engine.startGame({
+    onProgress: (done,total) => {if (total) notify({progress:Math.min(done/total,1)});},
+    onExit: () => notify('cattle:exit')
+  }).then(() => {
+    document.getElementById('canvas').focus();
+    notify({ready:true});
+  }).catch(error => {
+    console.error(error);
+    notify({error:'The game could not start. Reload or try another browser.'});
+  });
+}
+</script>
+</body>
+</html>

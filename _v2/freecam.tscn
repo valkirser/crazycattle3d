@@ -1,0 +1,10 @@
+[gd_scene format=4 uid="uid://bsqs54jqh5rv2"]
+
+[ext_resource type="Script" path="res://freecam.gd" id="logic"]
+
+[node name="Camera3D3" type="Camera3D"]
+script = ExtResource("logic")
+transform = Transform3D(0.474721, -0.000639924, -0.880136, -0.00219674, 0.999996, -0.00191195, 0.880134, 0.00284108, 0.474717, 0, 0, 0)
+current = true
+
+[node name="AudioListener3D" type="AudioListener3D" parent="."]

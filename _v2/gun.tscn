@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cdhrat1crnld7"]
+
+[ext_resource type="PackedScene" uid="uid://bhe2qgnur81o2" path="res://9mm_pistol.glb" id="1_vk1bi"]
+
+[node name="Sketchfab_Scene" unique_id=1207427733 instance=ExtResource("1_vk1bi")]
+
+[node name="Sketchfab_model" parent="." index="0" unique_id=1434649978]
+transform = Transform3D(-8.742278e-09, 0.2, 8.742278e-09, 0, -8.742278e-09, 0.2, 0.2, 8.742278e-09, 3.8213711e-16, 0, 0, 0)

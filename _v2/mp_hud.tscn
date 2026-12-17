@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://2vf5vlkc4cns"]
+
+[ext_resource type="Theme" uid="uid://cmdk71mjic3hw" path="res://mp_theme.tres" id="1_tc0oo"]
+[ext_resource type="FontFile" uid="uid://dbj10iq6j0ahu" path="res://IMPACT.TTF" id="2_o0wfk"]
+
+[node name="MPHud" type="CanvasLayer" unique_id=1977729576]
+layer = 20
+
+[node name="Control" type="Control" parent="." unique_id=509454216]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_tc0oo")
+
+[node name="Status" type="Label" parent="Control" unique_id=681112300]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 120.0
+offset_top = 450.0
+offset_right = 313.0
+offset_bottom = 474.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_o0wfk")
+horizontal_alignment = 2
+
+[node name="Code" type="Label" parent="Control" unique_id=820236725]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 5.0
+offset_right = -8.0
+offset_bottom = 25.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 2
+
+[node name="PlayerList" type="RichTextLabel" parent="Control" unique_id=1731719747]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 30.0
+offset_right = -8.0
+offset_bottom = 174.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("2_o0wfk")
+theme_override_font_sizes/normal_font_size = 17
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Spectate" type="Label" parent="Control" unique_id=1363092694]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -130.0
+offset_right = 250.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.41675407, 8.4830447e-07, 2.1658838e-07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_o0wfk")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
