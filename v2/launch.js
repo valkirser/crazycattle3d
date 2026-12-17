@@ -50,7 +50,7 @@ play.onclick = () => {
   game = document.createElement('iframe');
   game.title = 'CrazyCattle 3D';
   game.allow = 'fullscreen; autoplay';
-  game.src = 'game/index.html';
+  game.src = 'game/index.html?v=2.1';
   document.body.append(game);
   watchLoad();
 };
