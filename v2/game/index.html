@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>CrazyCattle 3D</title>
+<style>body{margin:0;background:#000;overflow:hidden}canvas{display:block;outline:none;touch-action:none}</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<script src="index.js"></script>
+<script>
+const notify = data => window.parent.postMessage(data,location.origin);
+if (parent === window) location.replace('../');
+else if (typeof Engine === 'undefined') notify({error:'Game files unavailable. Try again.'});
+else if (Engine.getMissingFeatures({threads:false}).length) notify({error:'This game needs a WebGL 2 browser with hardware acceleration.'});
+else {
+  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":26459964,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+  engine.startGame({
+    onProgress: (done,total) => {if (total) notify({progress:Math.min(done/total,1)});},
+    onExit: () => notify('cattle:exit')
+  }).then(() => {
+    document.getElementById('canvas').focus();
+    notify({ready:true});
+  }).catch(error => {
+    console.error(error);
+    notify({error:'The game could not start. Reload or try another browser.'});
+  });
+}
+</script>
+</body>
+</html>
+
